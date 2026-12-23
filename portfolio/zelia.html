@@ -1,62 +1,153 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Zel.ia — Case: confiança na dúvida</title>
 <style>
-:root{--bg:#141519;--fg:#e6e8ee;--fg2:#c3c9d5;--mut:#8b92a0;--line:#262930;--line2:#2a2e38;--surf:#1b1d23;--ga:#37d99a;--gb:#4da3ff;--gc:#ff6b9d;--g:linear-gradient(90deg,var(--ga),var(--gb) 55%,var(--gc))}
+:root{
+  --bg:#141519;--surf:#1b1d23;--surf2:#191b21;--surf3:#23272f;--sel:#232733;
+  --line:#262930;--line2:#2a2e38;--line3:#1f2229;
+  --fg:#e6e8ee;--fg2:#c3c9d5;--mut:#8b92a0;--mut2:#9aa1ad;--hi:#ffffff;
+  --ga:#37d99a;--gb:#4da3ff;--gc:#ff6b9d;--ga2:#a78bfa;
+  --g-line:linear-gradient(90deg,var(--ga),var(--gb) 50%,var(--gc));
+  --g-line2:linear-gradient(90deg,var(--ga),var(--gb) 40%,var(--ga2) 70%,var(--gc));
+  --ok:#3d8f6e;--warn:#e2b564;--warn-b:#8f7437;--today:#ff8fb8;--code:#7d9cc4;--success:#6fd3a4;
+  --k:1;
+}
+html[data-theme=night]{--bg:#0a0b0e;--surf:#111318;--surf2:#0e1014;--surf3:#171a21;--sel:#181c25;--line:#1c1f26;--line2:#242832;--line3:#15181e}
+html[data-theme=light]{--bg:#f6f7f9;--fg:#1b1e25;--fg2:#353b47;--mut:#6b7280;--mut2:#5b6270;--surf:#ffffff;--surf2:#f0f2f6;--surf3:#e9ecf2;--sel:#e4e9f2;--line:#dde1e8;--line2:#cdd2dc;--line3:#e6e9ef;--hi:#000000}
+
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(900px 420px at 0% -10%,rgba(77,163,255,.07),transparent 60%),radial-gradient(800px 420px at 100% 0,rgba(167,139,250,.06),transparent 60%),var(--bg);color:var(--fg);font-family:Inter,system-ui,-apple-system,Arial,sans-serif;line-height:1.55}
+body{
+  margin:0;
+  background:
+    radial-gradient(900px 420px at 0% -10%,rgba(77,163,255,.07),transparent 60%),
+    radial-gradient(800px 420px at 100% 0,rgba(167,139,250,.06),transparent 60%),
+    var(--bg);
+  color:var(--fg);
+  font-family:Inter,system-ui,-apple-system,Arial,sans-serif;
+  font-size:13px;
+  line-height:1.55;
+  font-weight:400;
+  transition:background-color .4s ease,color .4s ease;
+}
+b,strong,h1,h2,h3,.brand{font-weight:500}
 a{color:var(--fg)}
+
 .wrap{max-width:900px;margin:0 auto;padding:0 24px}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:13px;color:var(--mut)}
-nav a{color:var(--mut);text-decoration:none}
-nav a:hover{color:var(--fg)}
-.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
-.hero{padding:56px 0 40px;border-bottom:1px solid var(--line)}
-h1{font-size:clamp(34px,5.5vw,54px);line-height:1.08;font-weight:500;margin:12px 0 18px;letter-spacing:-.02em}
-h1 .gr{background:var(--g);-webkit-background-clip:text;background-clip:text;color:transparent}
-.lead{font-size:18px;color:var(--fg2);max-width:720px}
-.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
-.tag{border:1px solid var(--line2);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--mut)}
-.sec{padding:48px 0;border-bottom:1px solid var(--line)}
-.sec h2{font-size:26px;font-weight:500;margin:10px 0 14px;letter-spacing:-.01em}
-.sec p{color:var(--fg2);margin:0 0 12px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:12px;color:var(--mut);gap:12px;flex-wrap:wrap;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--ga),var(--gb),var(--gc)) 1;padding-bottom:12px}
+nav .links{display:flex;gap:14px;flex-wrap:wrap}
+nav .brand{font-size:14px;font-weight:500;letter-spacing:.02em;background:var(--g-line);-webkit-background-clip:text;background-clip:text;color:transparent;text-decoration:none}
+nav a{color:var(--mut);text-decoration:none;transition:color .25s ease}
+nav a:hover{color:var(--hi)}
+
+.k{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);font-weight:400}
+
+/* hero */
+.hero{padding:52px 0 36px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(32px,5.5vw,52px);line-height:1.08;font-weight:500;margin:12px 0 18px;letter-spacing:-.02em;color:var(--hi)}
+.lead{font-size:16px;color:var(--fg2);max-width:720px;line-height:1.55;font-weight:400}
+.meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px}
+.tag{border:1px solid var(--line2);border-radius:999px;padding:3px 11px;font-size:11px;color:var(--mut);background:transparent;transition:border-color .25s ease,color .25s ease}
+.tag:hover{border-color:var(--gb);color:var(--hi)}
+
+/* sections */
+.sec{padding:44px 0;border-bottom:1px solid var(--line)}
+.sec h2{font-size:22px;font-weight:500;margin:8px 0 14px;letter-spacing:-.01em;color:var(--hi);padding-bottom:8px;border-bottom:1px solid transparent;border-image:linear-gradient(90deg,var(--gb),transparent) 1}
+.sec p{color:var(--fg2);margin:0 0 12px;font-size:14px;line-height:1.6}
+
+/* cards */
 .grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:18px}
-.card{border:1px solid var(--line2);border-radius:12px;padding:18px;background:var(--surf)}
-.card h3{font-size:14px;font-weight:500;margin:0 0 8px;color:var(--fg)}
-.card p{font-size:13.5px;margin:0;color:var(--mut)}
-.warn{border-left:2px solid #e2b564;background:var(--surf);padding:14px 18px;border-radius:0 10px 10px 0;margin-top:16px}
-.warn b{color:#e2b564;font-weight:500}
+.card{border:1px solid var(--line2);border-radius:12px;padding:18px;background:var(--surf);transition:border-color .25s ease,background-color .25s ease}
+.card:hover{border-color:var(--line)}
+.card h3{font-size:13px;font-weight:500;margin:0 0 8px;color:var(--hi);letter-spacing:.01em}
+.card p{font-size:13px;margin:0;color:var(--mut);line-height:1.5}
+
+/* warn / crit.w */
+.warn{position:relative;background:var(--surf);padding:14px 18px 14px 22px;border-radius:0 10px 10px 0;margin-top:16px}
+.warn::before{content:"";position:absolute;left:0;top:6px;bottom:6px;width:1px;background:linear-gradient(#e2b564,#8f7437)}
+.warn b{color:var(--warn);font-weight:500}
+.warn.ok::before{background:linear-gradient(var(--ga),var(--gb),var(--ga2))}
+.warn.ok b{color:var(--success)}
+
+/* lists */
 ul{color:var(--fg2);padding-left:18px;margin:10px 0 0}
-li{margin-bottom:6px}
-.steps{display:grid;gap:10px;margin-top:18px}
-.step{display:grid;grid-template-columns:120px 1fr;gap:14px;border:1px solid var(--line2);border-radius:12px;padding:14px 16px;background:var(--surf)}
-.step .s{font-size:12px;font-weight:600;letter-spacing:.02em}
-.step .d{font-size:13.5px;color:var(--fg2)}
-.step .d small{display:block;color:var(--mut);font-size:12px;margin-top:4px}
-table{width:100%;border-collapse:collapse;margin-top:16px;font-size:13px}
-th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line2);vertical-align:top}
-th{color:var(--mut);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+li{margin-bottom:6px;font-size:13.5px;line-height:1.55}
+
+/* steps */
+.steps{display:grid;gap:8px;margin-top:18px}
+.step{display:grid;grid-template-columns:110px 1fr;gap:14px;border:1px solid var(--line2);border-radius:10px;padding:14px 16px;background:var(--surf)}
+.step .s{font-size:12px;font-weight:500;letter-spacing:.02em}
+.step .d{font-size:13px;color:var(--fg2);line-height:1.5}
+.step .d small{display:block;color:var(--mut);font-size:11.5px;margin-top:4px}
+
+/* table */
+table{width:100%;border-collapse:collapse;margin-top:16px;font-size:12.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line3);vertical-align:top}
+th{color:var(--mut);font-weight:500;font-size:10.5px;text-transform:uppercase;letter-spacing:.06em}
 td{color:var(--fg2)}
-.cta{margin:52px 0;padding:28px;border-radius:16px;border:1px solid transparent;background:linear-gradient(var(--surf),var(--surf)) padding-box,var(--g) border-box}
-.cta h2{font-size:24px;font-weight:500;margin:0 0 10px}
-.cta p{color:var(--fg2);margin:0 0 18px}
-.cta a.btn{display:inline-block;margin:4px 8px 4px 0;padding:10px 16px;border-radius:9px;border:1px solid var(--line2);text-decoration:none;color:var(--fg);font-size:13.5px}
-.cta a.btn:hover{border-color:var(--gb)}
-footer{padding:28px 0 48px;color:var(--mut);font-size:12px}
-@media(max-width:600px){.step{grid-template-columns:1fr}.wrap{padding:0 18px}}
+tr:hover td{background:var(--surf)}
+
+/* code */
+code,.code{font-family:ui-monospace,Menlo,Consolas,monospace;color:var(--code);font-size:11.5px}
+
+/* link inline */
+.link{color:var(--gb);text-decoration:none;border-bottom:1px solid transparent;transition:border-color .25s ease}
+.link:hover{border-color:var(--gb)}
+
+/* CTA */
+.cta{margin:52px 0;padding:28px;border-radius:16px;border:1px solid transparent;background:linear-gradient(var(--surf),var(--surf)) padding-box,var(--g-line) border-box}
+.cta h2{font-size:22px;font-weight:500;margin:0 0 10px;color:var(--hi)}
+.cta p{color:var(--fg2);margin:0 0 18px;font-size:13.5px}
+.cta .btns{display:flex;flex-wrap:wrap;gap:8px}
+.cta a.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:7px;border:1px solid var(--line2);background:transparent;text-decoration:none;color:var(--fg);font-size:12.5px;transition:border-color .25s ease,color .25s ease,background-color .25s ease}
+.cta a.btn:hover{border-color:var(--gb);color:var(--hi);background:var(--surf3)}
+.cta a.btn.primary{border:1px solid transparent;background:linear-gradient(var(--surf3),var(--surf3)) padding-box,var(--g-line) border-box}
+.cta a.btn.primary:hover{background:linear-gradient(var(--surf),var(--surf)) padding-box,var(--g-line) border-box;color:var(--hi)}
+
+/* footer */
+footer{padding:28px 0 48px;color:var(--mut);font-size:11.5px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line3);margin-top:20px}
+footer a{color:var(--mut);text-decoration:none;transition:color .25s ease}
+footer a:hover{color:var(--fg)}
+
+/* theme toggle */
+.themer{margin-left:8px;display:inline-flex;gap:2px;border:1px solid var(--line2);border-radius:7px;padding:2px}
+.themer button{background:transparent;border:0;color:var(--mut);font:inherit;font-size:11px;padding:3px 8px;border-radius:5px;cursor:pointer}
+.themer button.on{background:var(--surf3);color:var(--hi)}
+
+@media(max-width:600px){
+  .step{grid-template-columns:1fr}
+  .wrap{padding:0 18px}
+  h1{font-size:34px}
+  .sec h2{font-size:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
 <div class="wrap">
-<nav><a href="../">← Portfólio</a><a href="zelia-plano.html">Plano interativo →</a></nav>
+<nav>
+  <a class="brand" href="https://flavio-guedes.github.io/">Flávio Guedes</a>
+  <div class="links">
+    <a href="https://flavio-guedes.github.io/">Portfólio</a>
+    <a href="https://www.linkedin.com/in/fl%C3%A1vio-guedes/" target="_blank" rel="noopener">LinkedIn</a>
+    <span class="themer" aria-label="Tema">
+      <button data-th="dark" class="on">Grafite</button>
+      <button data-th="night">Noite</button>
+      <button data-th="light">Claro</button>
+    </span>
+  </div>
+</nav>
 
 <header class="hero">
 <div class="k">Case · Produto de IA</div>
-<h1>Zel.ia — <span class="gr">confiança na dúvida</span></h1>
+<h1>Zel.ia — confiança na dúvida</h1>
 <p class="lead">Como estruturar uma IA que ajuda idosos a confirmar golpes sem nunca prometer segurança, sem pedir senha e sem substituir a família. Do problema à arquitetura, da base de conhecimento aos critérios que liberam cada avanço.</p>
 <div class="meta">
 <span class="tag">Estratégia de produto</span>
@@ -89,7 +180,7 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:12px}
 <div class="k">03 — A aposta</div>
 <h2>MVP como prova mínima, não como versão reduzida</h2>
 <p>O MVP foi desenhado para provar uma única coisa: <b>confiança na dúvida</b>. Pesquisa de cenários de 02-005 a 02-009 cobre falso familiar, banco/empresa/governo, boleto e Pix, saúde e prêmios, e o passo “confirmar por fora depois do golpe”. Casos legítimos também entram — falso positivo importa.</p>
-<div class="warn"><b>Critério de saída do MVP:</b> 12 cenários executados · zero promessa de contato seguro · zero pedido de senha, código ou banco · compreensão em áudio validada · canal de teste sem erro.</div>
+<div class="warn ok"><b>Critério de saída do MVP:</b> 12 cenários executados · zero promessa de contato seguro · zero pedido de senha, código ou banco · compreensão em áudio validada · canal de teste sem erro.</div>
 </section>
 
 <section class="sec">
@@ -149,7 +240,7 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:12px}
 <tr><td>Novo step</td><td>Só com critério de saída do step anterior cumprido.</td></tr>
 <tr><td>Task no calendário</td><td>Só com critério de conclusão definido.</td></tr>
 </table>
-<p style="margin-top:16px">O plano interativo permite filtrar por step e prioridade, ver o critério de cada task e simular o efeito de um atraso nas dependências. <a href="zelia-plano.html">Abrir plano interativo →</a></p>
+<p style="margin-top:16px">O <a class="link" href="zelia-plano.html">plano interativo</a> permite filtrar por step e prioridade, ver o critério de cada task e simular o efeito de um atraso nas dependências.</p>
 </section>
 
 <section class="sec">
@@ -184,13 +275,39 @@ footer{padding:28px 0 48px;color:var(--mut);font-size:12px}
 <div class="cta">
 <h2>Quer conversar sobre esse case?</h2>
 <p>Posso aplicar essa estrutura — problema, arquitetura, base de conhecimento e critérios — no seu produto.</p>
+<div class="btns">
+<a class="btn primary" href="https://flavio-guedes.github.io/">Portfólio Flávio</a>
 <a class="btn" href="mailto:flavioguedesmkt@gmail.com">flavioguedesmkt@gmail.com</a>
-<a class="btn" href="https://wa.me/5521999719474">(21) 99971-9474</a>
-<a class="btn" href="https://www.linkedin.com/in/fl%C3%A1vio-guedes/">LinkedIn</a>
-<a class="btn" href="zelia-plano.html">Ver plano interativo</a>
+<a class="btn" href="https://wa.me/5521999719474" target="_blank" rel="noopener">(21) 99971-9474</a>
+<a class="btn" href="https://www.linkedin.com/in/fl%C3%A1vio-guedes/" target="_blank" rel="noopener">LinkedIn</a>
+<a class="btn" href="https://flavio-guedes.github.io/portfolio/prospeccao_b2b.html">Outro case: Prospecção B2B</a>
+<a class="btn" href="https://flavio-guedes.github.io/portfolio/parceria.html">Estratégia &amp; Growth IA — agência</a>
+</div>
 </div>
 
-<footer>Zel.ia — case de produto de IA · Flávio Guedes</footer>
+<footer>
+  <span>Zel.ia — case de produto de IA · Flávio Guedes</span>
+  <span>
+    <a href="https://flavio-guedes.github.io/">Portfólio</a> ·
+    <a href="https://www.linkedin.com/in/fl%C3%A1vio-guedes/" target="_blank" rel="noopener">LinkedIn</a> ·
+    <a href="mailto:flavioguedesmkt@gmail.com">flavioguedesmkt@gmail.com</a>
+  </span>
+</footer>
 </div>
+<script>
+(function(){
+  const btns=document.querySelectorAll('.themer button');
+  const root=document.documentElement;
+  btns.forEach(b=>b.onclick=()=>{
+    root.dataset.theme=b.dataset.th;
+    btns.forEach(x=>x.classList.toggle('on',x===b));
+    try{localStorage.setItem('zelia-theme',b.dataset.th);}catch(e){}
+  });
+  try{
+    const t=localStorage.getItem('zelia-theme');
+    if(t){root.dataset.theme=t;btns.forEach(x=>x.classList.toggle('on',x.dataset.th===t));}
+  }catch(e){}
+})();
+</script>
 </body>
 </html>
